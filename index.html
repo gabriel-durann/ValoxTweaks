@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ValoxTweaks | Rendimiento Extremo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        /* SCROLLBAR PERSONALIZADO (El toque visual extra) */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #22d3ee, #3b82f6);
+            border-radius: 10px;
+            border: 2px solid #050505;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #06b6d4, #2563eb);
+        }
+        
+        .gradient-text { 
+            background: linear-gradient(to right, #22d3ee, #3b82f6); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        /* Efecto Fancy de Transparencia (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(34, 211, 238, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.15);
+        }
+
+        /* Animación de luces de fondo */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob { animation: blob 7s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+        
+        /* Animación de barra de carga */
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .animate-shimmer {
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Scroll Infinito (Marquee) */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+            display: flex;
+            width: 200%;
+            animation: scroll 20s linear infinite;
+        }
+        .animate-scroll:hover {
+            animation-play-state: paused;
+        }
+
+        /* Animación de Aparición al hacer Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Partículas Flotantes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            50% { transform: translateY(-100px) translateX(20px); opacity: 0.8; }
+        }
+        .particle {
+            position: absolute;
+            background: #22d3ee;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22d3ee, 0 0 20px #3b82f6;
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-[#050505] text-zinc-100 antialiased selection:bg-cyan-500 selection:text-black relative">
+
+    <!-- FONDOS ANIMADOS Y TEXTURA -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-cyan-600/20 rounded-full mix-blend-screen filter blur-[120px] opacity-60 animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[35rem] h-[35rem] bg-blue-600/20 rounded-full mix-blend-screen filter blur-[120px] opacity-60 animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-[45rem] h-[45rem] bg-purple-600/10 rounded-full mix-blend-screen filter blur-[120px] opacity-60 animate-blob animation-delay-4000"></div>
+        
+        <div class="particle w-1 h-1 top-[20%] left-[15%] animation-delay-2000"></div>
+        <div class="particle w-1.5 h-1.5 top-[60%] left-[80%] animation-delay-4000" style="animation-duration: 7s;"></div>
+        <div class="particle w-1 h-1 top-[80%] left-[30%]" style="animation-duration: 6s; background: #a855f7;"></div>
+        
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.15] mix-blend-overlay"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="border-b border-white/5 bg-[#050505]/60 backdrop-blur-xl sticky top-0 z-50 transition-all">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="hover:scale-105 transition-transform cursor-pointer block">
+                <!-- Logo Horizontal -->
+                <img src="Gemini_Generated_Image_90pk6e90pk6e90pk.png" alt="ValoxTweaks" class="h-10 object-contain mix-blend-screen">
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-zinc-400">
+                <a href="#proceso" class="hover:text-cyan-400 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all">Instalación</a>
+                <a href="#caracteristicas" class="hover:text-cyan-400 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all">Funciones</a>
+                <a href="#benchmarks" class="hover:text-cyan-400 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all">Benchmarks</a>
+                <a href="#planes" class="hover:text-cyan-400 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all">Planes</a>
+            </div>
+            <!-- Botón Discord -->
+            <a href="https://discord.gg/XYNWue7yJA" target="_blank" class="bg-white/5 border border-white/10 px-4 py-2 rounded-lg text-sm font-bold hover:bg-cyan-500/10 hover:border-cyan-500 hover:text-cyan-400 transition-all shadow-[0_0_15px_rgba(0,0,0,0)] hover:shadow-[0_0_15px_rgba(34,211,238,0.2)]">Discord</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="max-w-5xl mx-auto px-6 pt-32 pb-20 text-center relative z-10 reveal">
+        <div class="inline-block mb-4 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-bold tracking-widest uppercase backdrop-blur-md">
+            🚀 Nueva Versión 2.0 Disponible
+        </div>
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 drop-shadow-2xl">
+            Desbloquea los <span class="gradient-text drop-shadow-[0_0_25px_rgba(34,211,238,0.4)]">FPS Ocultos</span>
+        </h1>
+        <p class="text-zinc-400 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+            Optimización de bajo nivel diseñada para gamers que buscan eliminar el input lag y maximizar la estabilidad.
+        </p>
+        <a href="#planes" class="inline-block bg-gradient-to-r from-cyan-500 via-blue-500 to-cyan-500 text-black font-extrabold px-10 py-4 rounded-xl shadow-[0_0_20px_rgba(34,211,238,0.3)] hover:shadow-[0_0_40px_rgba(34,211,238,0.6)] hover:scale-105 transition-all duration-300 animate-shimmer">
+            Comenzar Ahora
+        </a>
+    </header>
+
+    <!-- CARRUSEL INFINITO DE JUEGOS -->
+    <div class="w-full overflow-hidden border-y border-white/5 bg-white/[0.01] backdrop-blur-sm py-4 relative z-10 reveal">
+        <div class="absolute left-0 top-0 w-24 h-full bg-gradient-to-r from-[#050505] to-transparent z-10"></div>
+        <div class="absolute right-0 top-0 w-24 h-full bg-gradient-to-l from-[#050505] to-transparent z-10"></div>
+        <div class="animate-scroll flex items-center justify-around gap-8 opacity-50 font-bold tracking-widest text-sm uppercase">
+            <span>Valorant</span> • <span>Counter-Strike 2</span> • <span>Fortnite</span> • <span>Warzone</span> • <span>Apex Legends</span> • <span>League of Legends</span> • <span>Minecraft</span> • 
+            <span>Valorant</span> • <span>Counter-Strike 2</span> • <span>Fortnite</span> • <span>Warzone</span> • <span>Apex Legends</span> • <span>League of Legends</span> • <span>Minecraft</span> •
+        </div>
+    </div>
+
+    <!-- CARACTERÍSTICAS TÉCNICAS -->
+    <section id="caracteristicas" class="max-w-6xl mx-auto px-6 py-20 relative z-10 reveal">
+        <h2 class="text-3xl font-bold text-center mb-4">Ingeniería Bajo el Capó</h2>
+        <p class="text-zinc-500 text-center mb-12 max-w-2xl mx-auto">No es magia, es optimización pura. Conoce lo que nuestro script hace por tu sistema.</p>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 rounded-2xl group cursor-default">
+                <div class="w-12 h-12 bg-blue-500/10 text-blue-400 rounded-lg flex items-center justify-center mb-4 text-xl group-hover:bg-blue-500 group-hover:text-black transition-all">⚡</div>
+                <h4 class="font-bold mb-2 text-zinc-200">Afinidad de CPU</h4>
+                <p class="text-sm text-zinc-400 leading-relaxed">Aisla los núcleos de tu procesador exclusivamente para el juego, evitando interrupciones de Windows.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl group cursor-default">
+                <div class="w-12 h-12 bg-cyan-500/10 text-cyan-400 rounded-lg flex items-center justify-center mb-4 text-xl group-hover:bg-cyan-500 group-hover:text-black transition-all">🌐</div>
+                <h4 class="font-bold mb-2 text-zinc-200">Netcode Tuning</h4>
+                <p class="text-sm text-zinc-400 leading-relaxed">Ajustes en los paquetes TCP/IPv4 para reducir la latencia de red y mejorar el registro de balas.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl group cursor-default">
+                <div class="w-12 h-12 bg-purple-500/10 text-purple-400 rounded-lg flex items-center justify-center mb-4 text-xl group-hover:bg-purple-500 group-hover:text-black transition-all">🧠</div>
+                <h4 class="font-bold mb-2 text-zinc-200">Limpieza de Memoria</h4>
+                <p class="text-sm text-zinc-400 leading-relaxed">Vacía la lista de espera de la memoria RAM (Standby List) previniendo tirones repentinos o stutters.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESO DE INSTALACIÓN -->
+    <section id="proceso" class="max-w-6xl mx-auto px-6 py-20 relative z-10 reveal">
+        <h2 class="text-3xl font-bold text-center mb-12 flex items-center justify-center gap-3">
+            Instalación en 3 Pasos
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center p-8 glass-card rounded-2xl group relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="w-14 h-14 bg-cyan-500/10 text-cyan-400 rounded-xl flex items-center justify-center font-bold text-2xl mx-auto mb-6 group-hover:bg-cyan-500 group-hover:text-black transition-colors shadow-[0_0_15px_rgba(34,211,238,0.2)]">1</div>
+                <h4 class="font-bold mb-3 text-lg">Descarga</h4>
+                <p class="text-sm text-zinc-400 relative z-10">Obtén el archivo desde el enlace seguro.</p>
+            </div>
+            <div class="text-center p-8 glass-card rounded-2xl group relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="w-14 h-14 bg-cyan-500/10 text-cyan-400 rounded-xl flex items-center justify-center font-bold text-2xl mx-auto mb-6 group-hover:bg-cyan-500 group-hover:text-black transition-colors shadow-[0_0_15px_rgba(34,211,238,0.2)]">2</div>
+                <h4 class="font-bold mb-3 text-lg">Ejecuta</h4>
+                <p class="text-sm text-zinc-400 relative z-10">Ejecuta como administrador el archivo.</p>
+            </div>
+            <div class="text-center p-8 glass-card rounded-2xl group relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="w-14 h-14 bg-cyan-500/10 text-cyan-400 rounded-xl flex items-center justify-center font-bold text-2xl mx-auto mb-6 group-hover:bg-cyan-500 group-hover:text-black transition-colors shadow-[0_0_15px_rgba(34,211,238,0.2)]">3</div>
+                <h4 class="font-bold mb-3 text-lg">Optimiza</h4>
+                <p class="text-sm text-zinc-400 relative z-10">Selecciona el tweak y disfruta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTADÍSTICAS ANIMADAS -->
+    <section class="border-y border-white/5 bg-zinc-900/30 backdrop-blur-md py-12 relative z-10 reveal">
+        <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-extrabold text-white mb-2 flex justify-center items-center gap-1">
+                    +<span class="counter" data-target="15000">0</span>
+                </div>
+                <p class="text-sm text-cyan-500 font-semibold uppercase tracking-wider">Descargas</p>
+            </div>
+            <div>
+                <div class="text-4xl font-extrabold text-white mb-2 flex justify-center items-center gap-1">
+                    -<span class="counter" data-target="45">0</span>%
+                </div>
+                <p class="text-sm text-cyan-500 font-semibold uppercase tracking-wider">Input Lag</p>
+            </div>
+            <div>
+                <div class="text-4xl font-extrabold text-white mb-2 flex justify-center items-center gap-1">
+                    <span class="counter" data-target="99">0</span>%
+                </div>
+                <p class="text-sm text-cyan-500 font-semibold uppercase tracking-wider">Estabilidad</p>
+            </div>
+            <div>
+                <div class="text-4xl font-extrabold text-white mb-2 flex justify-center items-center gap-1">
+                    <span class="counter" data-target="24">0</span>/7
+                </div>
+                <p class="text-sm text-cyan-500 font-semibold uppercase tracking-wider">Soporte VIP</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENCHMARKS -->
+    <section id="benchmarks" class="max-w-5xl mx-auto px-6 py-20 relative z-10 reveal">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-900/5 to-transparent"></div>
+        <h2 class="text-3xl font-bold text-center mb-16 relative">Resultados Reales</h2>
+        <div class="grid md:grid-cols-2 gap-12 relative">
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="flex justify-between mb-4"><span class="text-zinc-300">FPS en Valorant</span><span class="text-cyan-400 font-extrabold text-lg drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]">+40 FPS</span></div>
+                <div class="w-full h-4 bg-black/50 rounded-full overflow-hidden border border-white/5 relative">
+                    <div class="w-0 h-full bg-gradient-to-r from-cyan-500 via-blue-500 to-cyan-400 rounded-full animate-shimmer relative transition-all duration-1000 ease-out" id="bar-fps" style="width: 95%;">
+                        <div class="absolute inset-0 bg-white/20 w-full animate-[ping_2s_infinite]"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="flex justify-between mb-4"><span class="text-zinc-300">Latencia del Sistema</span><span class="text-green-400 font-extrabold text-lg drop-shadow-[0_0_8px_rgba(74,222,128,0.5)]">-15ms</span></div>
+                <div class="w-full h-4 bg-black/50 rounded-full overflow-hidden border border-white/5 relative">
+                    <div class="w-0 h-full bg-gradient-to-r from-green-500 to-emerald-400 rounded-full animate-shimmer transition-all duration-1000 ease-out delay-300" id="bar-ping" style="width: 30%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="max-w-5xl mx-auto px-6 py-20 relative z-10 reveal">
+        <h2 class="text-3xl font-bold text-center mb-16">Lo que dicen nuestros usuarios</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform">
+                <div class="flex text-cyan-400 mb-3 text-sm">★★★★★</div>
+                <p class="text-zinc-300 text-sm mb-4 leading-relaxed">"Mis FPS subieron notablemente. Valox es el mejor."</p>
+                <div class="font-bold text-xs text-cyan-500 opacity-80">— @zero_x</div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform delay-100">
+                <div class="flex text-cyan-400 mb-3 text-sm">★★★★★</div>
+                <p class="text-zinc-300 text-sm mb-4 leading-relaxed">"Adiós a los tirones en Battlefield, muy recomendado."</p>
+                <div class="font-bold text-xs text-cyan-500 opacity-80">— @gabriel_p</div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform delay-200">
+                <div class="flex text-cyan-400 mb-3 text-sm">★★★★★</div>
+                <p class="text-zinc-300 text-sm mb-4 leading-relaxed">"Atención VIP de 10. Solucionó todos mis errores."</p>
+                <div class="font-bold text-xs text-cyan-500 opacity-80">— @kairi_dev</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-3xl mx-auto px-6 py-20 relative z-10 reveal">
+        <h2 class="text-3xl font-bold mb-10 text-center">Preguntas Frecuentes</h2>
+        <div class="space-y-4">
+            <details class="glass-card p-5 rounded-xl group cursor-pointer">
+                <summary class="font-bold list-none flex justify-between items-center text-zinc-200">
+                    ¿Es seguro para mis componentes?
+                    <span class="text-cyan-500 group-open:rotate-45 transition-transform text-xl">+</span>
+                </summary>
+                <p class="text-sm text-zinc-400 mt-4 leading-relaxed border-t border-white/5 pt-4">Sí, utiliza scripts que ajustan parámetros de software de Windows, sin overclock peligroso.</p>
+            </details>
+            <details class="glass-card p-5 rounded-xl group cursor-pointer">
+                <summary class="font-bold list-none flex justify-between items-center text-zinc-200">
+                    ¿Formatea mi PC?
+                    <span class="text-cyan-500 group-open:rotate-45 transition-transform text-xl">+</span>
+                </summary>
+                <p class="text-sm text-zinc-400 mt-4 leading-relaxed border-t border-white/5 pt-4">No, nuestro optimizador no borra tus archivos personales. Es totalmente seguro.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- PLANES -->
+    <section id="planes" class="max-w-6xl mx-auto px-6 py-20 relative z-10 reveal">
+        <h2 class="text-4xl font-extrabold text-center mb-16">Elige tu Nivel</h2>
+        <div class="grid md:grid-cols-3 gap-8 items-center">
+            
+            <!-- LITE -->
+            <div class="glass-card p-8 rounded-3xl">
+                <h3 class="text-2xl font-bold mb-2">Lite</h3>
+                <p class="text-zinc-500 text-sm mb-6 pb-6 border-b border-white/5">Para empezar a optimizar.</p>
+                <ul class="text-sm text-zinc-300 space-y-4 mb-8">
+                    <li class="flex items-center gap-2"><span class="text-cyan-500">✓</span> Ajustes básicos de registro</li>
+                    <li class="flex items-center gap-2"><span class="text-cyan-500">✓</span> Limpieza de caché estándar</li>
+                    <li class="flex items-center gap-2"><span class="text-cyan-500">✓</span> Mejora en tiempo de arranque</li>
+                </ul>
+                <a href="https://www.mediafire.com/file/hpr7oxyk7sdmlfl/ValoxTweaks_LITE.bat/file" target="_blank" class="block w-full bg-white/5 border border-white/10 hover:bg-white/10 py-3.5 rounded-xl text-center font-bold transition-all">Descargar Libre</a>
+            </div>
+            
+            <!-- PRO (Destacado) -->
+            <div class="bg-gradient-to-b from-[#0a192f] to-[#050505] border border-cyan-500/50 p-8 rounded-3xl transform md:-translate-y-4 shadow-[0_0_40px_rgba(34,211,238,0.15)] relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"></div>
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 blur-[50px] rounded-full"></div>
+                
+                <div class="absolute top-4 right-4 bg-cyan-500/20 text-cyan-300 text-[10px] font-black uppercase px-3 py-1 rounded-full border border-cyan-500/30">MÁS POPULAR</div>
+                
+                <h3 class="text-2xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Pro Script</h3>
+                <p class="text-cyan-500/70 text-sm mb-6 pb-6 border-b border-white/5">Potencia máxima garantizada.</p>
+                <ul class="text-sm text-zinc-200 space-y-4 mb-8 relative z-10">
+                    <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span> Inyección Kernel (CPU/GPU)</li>
+                    <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span> Latencia de Red avanzada</li>
+                    <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span> Eliminación de Telemetría</li>
+                    <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span> Soporte técnico prioritario</li>
+                </ul>
+                <button onclick="showAccess('Pro Script', 'https://exe.io/mCZtR2')" class="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-extrabold py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(34,211,238,0.4)] hover:shadow-[0_0_30px_rgba(34,211,238,0.6)] hover:-translate-y-1">Obtener Acceso</button>
+            </div>
+            
+            <!-- VIP -->
+            <div class="glass-card p-8 rounded-3xl">
+                <h3 class="text-2xl font-bold mb-2">VIP</h3>
+                <p class="text-zinc-500 text-sm mb-6 pb-6 border-b border-white/5">Atención personalizada.</p>
+                <ul class="text-sm text-zinc-300 space-y-4 mb-8">
+                    <li class="flex items-center gap-2"><span class="text-purple-500">✓</span> Todo lo del Pro Script</li>
+                    <li class="flex items-center gap-2"><span class="text-purple-500">✓</span> Asesoría 1 a 1 por Discord</li>
+                    <li class="flex items-center gap-2"><span class="text-purple-500">✓</span> Instalación remota guiada</li>
+                    <li class="flex items-center gap-2"><span class="text-purple-500">✓</span> Actualizaciones de por vida</li>
+                </ul>
+                <button onclick="showAccess('VIP', 'https://exe.io/Od478Z')" class="w-full bg-white/5 border border-white/10 hover:bg-purple-500/20 hover:border-purple-500/50 hover:text-purple-300 py-3.5 rounded-xl font-bold transition-all">Obtener Acceso VIP</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 bg-[#030303] mt-10 relative z-10">
+        <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Logo Horizontal Footer -->
+            <img src="Gemini_Generated_Image_90pk6e90pk6e90pk.png" alt="ValoxTweaks" class="h-8 object-contain mix-blend-screen opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+            <p class="text-zinc-600 text-sm">© 2026 ValoxTweaks. Todos los derechos reservados.</p>
+            <div class="flex gap-4 text-zinc-600">
+                <a href="#" class="hover:text-cyan-500 transition-colors">Términos</a>
+                <a href="#" class="hover:text-cyan-500 transition-colors">Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL (Actualizado con Logo Vertical e Instrucciones) -->
+    <div id="accessModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xl transition-all">
+        <div class="glass-card border border-white/10 p-8 rounded-3xl max-w-sm w-full relative overflow-hidden shadow-2xl">
+            <div class="absolute -top-20 -right-20 w-40 h-40 bg-cyan-500/20 blur-[50px] rounded-full pointer-events-none"></div>
+            
+            <!-- Logo Vertical Modal -->
+            <div class="flex justify-center mb-6">
+                <img src="Gemini_Generated_Image_gg47z8gg47z8gg47.png" alt="Valox Logo" class="h-20 object-contain drop-shadow-[0_0_15px_rgba(34,211,238,0.4)] mix-blend-screen">
+            </div>
+
+            <h3 id="accessTitle" class="text-2xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-white text-center">Acceso</h3>
+            
+            <div class="bg-black/30 rounded-xl p-4 mb-6 border border-white/5">
+                <p class="text-zinc-300 text-sm leading-relaxed"><span class="text-cyan-400 font-bold">1.</span> Desactiva tu AdBlock.</p>
+                <p class="text-zinc-300 text-sm leading-relaxed mt-2"><span class="text-cyan-400 font-bold">2.</span> Resuelve el Captcha en la página de exe.io.</p>
+                <p class="text-zinc-300 text-sm leading-relaxed mt-2"><span class="text-cyan-400 font-bold">3.</span> Espera los segundos y presiona "Get Link".</p>
+            </div>
+            
+            <a id="accessLink" href="#" target="_blank" class="block w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-extrabold py-3.5 rounded-xl text-center shadow-[0_0_15px_rgba(34,211,238,0.3)] hover:scale-[1.02] transition-transform">Ir al enlace seguro</a>
+            <button onclick="document.getElementById('accessModal').classList.add('hidden')" class="mt-4 w-full text-zinc-500 text-sm font-semibold hover:text-white transition-colors py-2">Cerrar ventana</button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Lógica del Modal Dinámica
+        function showAccess(plan, url) {
+            document.getElementById('accessTitle').innerText = plan;
+            document.getElementById('accessLink').href = url;
+            document.getElementById('accessModal').classList.remove('hidden');
+        }
+
+        // Lógica de Animación de Aparición (Scroll Reveal)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); 
+
+        // Lógica de Contadores Animados
+        const counters = document.querySelectorAll('.counter');
+        const speed = 100; 
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    if(entries[0].isIntersecting) {
+                        updateCount();
+                        observer.disconnect(); 
+                    }
+                });
+                observer.observe(counter);
+            });
+        }
+        animateCounters();
+    </script>
+</body>
+</html>
